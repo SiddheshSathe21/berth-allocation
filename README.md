@@ -13,7 +13,7 @@ C++ data structures project, running in the browser through WebAssembly.
 - 2 x 10 array: seats
 
 ## Run
-- Website: open siddheshsathe21.github.io/berth-allocation
+- Website: open [siddheshsathe21.github.io/berth-allocation](https://siddheshsathe21.github.io/berth-allocation)
 - Console: `g++ -std=c++17 src/console.cpp -o berth && ./berth`
 - Rebuild the WebAssembly: `sh build.sh`
 
