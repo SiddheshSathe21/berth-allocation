@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berth booking</title>
+<style>
+:root{--paper:#FBFEF9;--blue:#0C6291;--ink:#000004;--line:#0c629133}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:var(--blue);color:var(--paper);padding:18px 24px}
+h1{margin:0;font-size:20px}
+h2{font-size:16px;margin:0 0 12px}
+main{max-width:980px;margin:auto;padding:24px;display:grid;grid-template-columns:280px 1fr;gap:40px}
+label{display:block;margin-bottom:12px}
+input,select,button{font:inherit;border-radius:4px;padding:8px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+input:not([type=checkbox]),select{width:100%}
+button{background:var(--blue);color:var(--paper);border-color:var(--blue);cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.coach{margin-bottom:24px}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.seat{border:1px solid var(--blue);border-radius:4px;padding:8px 2px;text-align:center}
+.seat.taken{background:var(--blue);color:var(--paper)}
+table{width:100%;border-collapse:collapse;margin-bottom:24px}
+td,th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td button{background:none;color:var(--blue);padding:4px 8px}
+#msg{min-height:3em}
+@media(max-width:720px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Berth booking</h1></header>
+<main>
+<section>
+  <h2>Book a berth</h2>
+  <form id="form">
+    <label>Passenger name<input id="name" required maxlength="60"></label>
+    <label>Category<select id="priority">
+      <option value="5">General passenger</option><option value="1">Pregnant woman</option>
+      <option value="2">Senior citizen</option><option value="3">Person with disability</option>
+      <option value="4">Child</option></select></label>
+    <label>Preferred berth<select id="berth"><option value="1">Lower</option><option value="0">Upper</option></select></label>
+    <label><input type="checkbox" id="strict"> Only accept this berth</label>
+    <button>Book berth</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <label>Hours before departure<input id="hours" type="number" min="0" max="100000" value="720"></label>
+</section>
+<section>
+  <div id="coaches"></div>
+  <h2>Passengers</h2>
+  <table><thead><tr><th>PNR</th><th>Name</th><th>Berth</th><th></th></tr></thead><tbody id="list"></tbody></table>
+</section>
+</main>
+<script src="berth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
